@@ -23,5 +23,5 @@ Currently for detections, we have plugins for the following tools:
 For data sources, you can use the following plugins:
 - Defender for Endpoints (based on OSSEM)
 - Windows Sysmon (based on OSSEM and your Sysmon config file)
-- Sentinel Window Security Auditing (based on OSSEM and EventID's found your logging)
+- Sentinel Window Security Auditing (based on OSSEM and EventID's found in your logging)
 
