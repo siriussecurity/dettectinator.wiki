@@ -10,28 +10,33 @@ pip install -r requirements.txt
 The command line tool requires a data import plugin parameter to be specified. To get a list of available plugins run dettectinator.py without any argument:
 
 ```commandline
-python dettectinator.py
+python dettectinator.py 
 Please specify a valid data import plugin using the "-p" argument:
- - ImportCsv
- - ImportDefenderAlerts
- - ImportDefenderIdentityRules
- - ImportElasticSecurityRules
- - ImportExcel
- - ImportSentinelAlertRules
- - ImportSigmaRules
- - ImportSuricataRules
- - ImportTaniumSignals
+ - DatasourceDefenderEndpoints
+ - DatasourceWindowsSecurityAuditing
+ - DatasourceWindowsSysmon
+ - TechniqueCsv
+ - TechniqueDefenderAlerts
+ - TechniqueDefenderIdentityRules
+ - TechniqueElasticSecurityRules
+ - TechniqueExcel
+ - TechniqueSentinelAlertRules
+ - TechniqueSigmaRules
+ - TechniqueSplunkConfigSearches
+ - TechniqueSuricataRules
+ - TechniqueSuricataRulesSummarized
+ - TechniqueTaniumSignals
 ```
 
 Select a data import plugin and specify it using the `-p` argument. To see a list of all parameters add the `-h` argument, for example:
 
 ```
-python dettectinator.py -p ImportTaniumSignals -h
+python dettectinator.py -p TechniqueTaniumSignals -h
+Plugin "TechniqueTaniumSignals" has been found.
+usage: dettectinator.py [-h] [-c CONFIG] -p PLUGIN -a APPLICABLE_TO [-d {enterprise,ics,mobile}] [-i INPUT_FILE] [-o OUTPUT_FILE] [-n NAME] [-ri RE_INCLUDE] [-re RE_EXCLUDE]
+                        [-s STIX_LOCATION] [-ch] [-cl] [-l LOCATION_PREFIX] --host HOST --user USER --password PASSWORD [--search_prefix SEARCH_PREFIX]
 
-usage: dettectinator.py [-h] [-c CONFIG] -p PLUGIN -a APPLICABLE_TO [-d {enterprise,ics,mobile}] [-i INPUT_FILE] [-o OUTPUT_FILE]
-                        [-n NAME] [-ri RE_INCLUDE] [-re RE_EXCLUDE] [-s STIX_LOCATION] [-l LOCATION_PREFIX] [-ch] [-cl] --host HOST --user USER --password PASSWORD [--search_prefix SEARCH_PREFIX]
-
-options:
+optional arguments:
   -h, --help            show this help message and exit
   -c CONFIG, --config CONFIG
                         Configuration file location.
@@ -48,8 +53,6 @@ options:
                         Regex for detection names that should be excluded.
   -s STIX_LOCATION, --stix_location STIX_LOCATION
                         Local STIX repository location.
-  -l LOCATION_PREFIX, --location_prefix LOCATION_PREFIX
-                        Location of the detection, will be prepended to the detection name.
   -ch, --check_unused   Check unused detections.
   -cl, --clean_unused   Clean unused detections.
 
@@ -59,7 +62,9 @@ required arguments:
   -a APPLICABLE_TO, --applicable_to APPLICABLE_TO
                         Systems that the detections are applicable to (comma seperated list).
 
-ImportTaniumSignals:
+TechniqueTaniumSignals:
+  -l LOCATION_PREFIX, --location_prefix LOCATION_PREFIX
+                        Location of the detection, will be prepended to the detection name.
   --host HOST           Tanium host
   --user USER           Tanium API username
   --password PASSWORD   Tanium API password
