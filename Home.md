@@ -25,3 +25,4 @@ For data sources, you can use the following plugins:
 - Windows Sysmon (based on OSSEM and your Sysmon config file)
 - Sentinel Window Security Auditing (based on OSSEM and EventID's found in your logging)
 
+It's easy to create your own Dettectinator plugins or edit the ones we've provided to cover additional scenario's. An instruction on how to create your own plugins can be found [here](https://github.com/siriussecurity/dettectinator/wiki/Using-plugins#create-your-own-plugins).
