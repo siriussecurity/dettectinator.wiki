@@ -1,11 +1,12 @@
-# Dettectinator
 Dettectinator - The Python library to your DeTT&amp;CT YAML files.
 
 [DeTT&CT](https://github.com/rabobank-cdc/DeTTECT) is a framework that helps blue teams in using MITRE ATT&CK to score and compare data log source quality, visibility coverage, detection coverage and threat actor behaviours. All administration is done in YAML files which can be editted via the [DeTT&CT Editor](https://rabobank-cdc.github.io/dettect-editor). But what if you want to automate the generation and modification of these YAML files? That's were Dettectinator comes in!
 
 Dettectinator is built to be included in your SOC automation tooling. It can be included as a Python library (`pip install dettectinator`) or it can be used via the command line (`python dettectinator.py -h`).
 
-Dettectinator also provides plugins to read detections from your SIEM or EDR and create a DeTT&CT YAML for it, so that you can use it to visualize your ATT&CK detection coverage in the ATT&CK  Navigator. Currently, we have plugins for the following tools:
+Dettectinator also provides plugins to read detections and data sources from your SIEM or EDR and create a DeTT&CT YAML for it, so that you can use it to visualize your ATT&CK data source and detection coverage in the ATT&CK  Navigator. 
+
+Currently for detections, we have plugins for the following tools:
 - Microsoft Sentinel: Analytics Rules (API)
 - Microsoft Defender: Alerts (API)
 - Microsoft Defender: Custom Detection Rules (API, _under construction_)
@@ -14,7 +15,13 @@ Dettectinator also provides plugins to read detections from your SIEM or EDR and
 - Elastic Security: Rules (API)
 - CSV: any csv with detections and ATT&CK technique ID's (file)
 - Excel: any Excel file with detections and ATT&CK technique ID's (file)
-- Suricata rules (file)
-- Sigma rules (folder with YAML files)
+- Suricata: rules (file)
+- Suricata: rules summarized (file)
+- Sigma: rules (folder with YAML files)
+- Splunk: config searches (?)
 
-> Currently de CLI is limited to processing detections through these plugins, the library can also be used for processing data sources.
+For data sources, you can use the following plugins:
+- Defender for Endpoints (based on OSSEM)
+- Windows Sysmon (based on OSSEM and your Sysmon config file)
+- Sentinel Window Security Auditing (based on OSSEM and EventID's found your logging)
+
