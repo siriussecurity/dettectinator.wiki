@@ -92,7 +92,7 @@ Any argument supplied on the command line will overrule the value supplied in th
 
 Dettectinator can import data from several data sources by supplying a plugin name. To get a list of all available plugins, run dettectinator.py without any arguments.
 
-#### Systems that the detections are applicable to (required): `-a`, `--applicable_to`
+#### Systems that the detections or data sources are applicable to (required): `-a`, `--applicable_to`
 
 You can specify a comma separated list of types of systems that the imported detections are applicable to. For instance "Windows servers, Linux servers, Windows desktops" etc.
 
@@ -114,12 +114,12 @@ You can specify a value for the name attribute in the YAML file. If no value is 
 
 #### Regex for detection names that should be included: `-ri`, `--re_include`
 
-You can optionally specify a regular expression for detections that need to be included in the results.
+You can optionally specify a regular expression for detections or products that need to be included in the results.
 Any detection name matching the regular expression will be included.
 
 #### Regex for detection names that should be excluded: `-re`, `--re_exclude`
 
-You can optionally specify a regular expression for detections that need to be excluded in the results.
+You can optionally specify a regular expression for detections or products that need to be excluded in the results.
 Any detection name matching the regular expression will be excluded.
 
 #### Local STIX repository location: `-s`, `--stix_location`
