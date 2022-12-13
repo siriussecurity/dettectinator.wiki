@@ -33,45 +33,6 @@ Select a data import plugin and specify it using the `-p` argument. To see a lis
 ```
 python dettectinator.py -p TechniqueTaniumSignals -h
 Plugin "TechniqueTaniumSignals" has been found.
-usage: dettectinator.py [-h] [-c CONFIG] -p PLUGIN -a APPLICABLE_TO [-d {enterprise,ics,mobile}] [-i INPUT_FILE] [-o OUTPUT_FILE] [-n NAME] [-ri RE_INCLUDE] [-re RE_EXCLUDE]
-                        [-s STIX_LOCATION] [-ch] [-cl] [-l LOCATION_PREFIX] --host HOST --user USER --password PASSWORD [--search_prefix SEARCH_PREFIX]
-
-optional arguments:
-  -h, --help            show this help message and exit
-  -c CONFIG, --config CONFIG
-                        Configuration file location.
-  -d {enterprise,ics,mobile}, --domain {enterprise,ics,mobile}
-                        The ATT&CK domain (default = enterprise). This argument is ignored if a domain is specified in the YAML file.
-  -i INPUT_FILE, --input_file INPUT_FILE
-                        YAML filename for input.
-  -o OUTPUT_FILE, --output_file OUTPUT_FILE
-                        YAML filename for output.
-  -n NAME, --name NAME  Value for the name attribute in the YAML file.
-  -ri RE_INCLUDE, --re_include RE_INCLUDE
-                        Regex for detection names that should be included.
-  -re RE_EXCLUDE, --re_exclude RE_EXCLUDE
-                        Regex for detection names that should be excluded.
-  -s STIX_LOCATION, --stix_location STIX_LOCATION
-                        Local STIX repository location.
-  -ch, --check_unused   Check unused detections.
-  -cl, --clean_unused   Clean unused detections.
-
-required arguments:
-  -p PLUGIN, --plugin PLUGIN
-                        Data import plugin name.
-  -a APPLICABLE_TO, --applicable_to APPLICABLE_TO
-                        Systems that the detections are applicable to (comma seperated list).
-
-TechniqueTaniumSignals:
-  -l LOCATION_PREFIX, --location_prefix LOCATION_PREFIX
-                        Location of the detection, will be prepended to the detection name.
-  --host HOST           Tanium host
-  --user USER           Tanium API username
-  --password PASSWORD   Tanium API password
-  --search_prefix SEARCH_PREFIX
-                        Search prefix
-(venv3) martijn@ubuntu:~/PycharmProjects/dettectinator/dettectinator$ python dettectinator.py -p TechniqueTaniumSignals -h
-Plugin "TechniqueTaniumSignals" has been found.
 usage: dettectinator.py [-h] [-c CONFIG] -p PLUGIN -a APPLICABLE_TO [-d {enterprise,ics,mobile}] [-i INPUT_FILE] [-o OUTPUT_FILE] [-n NAME] [-s STIX_LOCATION] [-ch] [-cl]
                         [-ri RE_INCLUDE] [-re RE_EXCLUDE] [-l LOCATION_PREFIX] --host HOST --user USER --password PASSWORD [--search_prefix SEARCH_PREFIX]
 
