@@ -83,7 +83,8 @@ class DatasourceCustom(DatasourceBase):
 
         for datasource, product in datasources.items():
             product = self._parameters["dummy"] + ": " + detection
-            yield datasource, product```
+            yield datasource, product
+```
 
 # Plugins that use Azure AD for authentication.
 Plugins that use an API that require an Azure AD access token need a corresponding "App Registration/Service Principal" in Azure AD.
