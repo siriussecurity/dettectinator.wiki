@@ -1,15 +1,16 @@
-### Create your own plugins
+# Create your own plugins
 Dettectinator comes with a rich set of plugins for common detection systems, but you can easily add new ones to accomodate your own flow.
-Dettectinator scans the `./plugins` folder for modules containing data import plugins. The class name of the plugin has to be unique and start with `Import`.
+Dettectinator scans the `./plugins` folder for modules containing data import plugins. The class name of the plugin has to be unique within Dettectinator.
 
-To create your own plugins create a Python module in the `./plugins` folder and a class like the example below:
+## Detections
+To create your own Detection plugins create a Python module in the `./plugins` folder and a class like the example below:
 ```python
-from plugins.data_import import ImportBase
+from plugins.technique_import import TechniqueBase
 from argparse import ArgumentParser
 from collections.abc import Iterable
 
 
-class ImportCustom(ImportBase):
+class TechniqueCustom(TechniqueBase):
     """
     Demo data import plugin
     """
@@ -25,6 +26,8 @@ class ImportCustom(ImportBase):
         Set command line arguments specific for the plugin
         :param parser: Argument parser
         """
+        TechniqueBase.set_plugin_params(parser)
+
         parser.add_argument('--dummy', help='Dummy parameter', required=True)
 
     def get_data_from_source(self) -> Iterable:
@@ -39,17 +42,22 @@ class ImportCustom(ImportBase):
             yield technique, detection
 ```
 
-The custom data import plugin needs to derive from `ImportBase`. There are 2 methods that need to be implemented:
+The custom data import plugin needs to derive from `TechniqueBase` and the name has to start with `Technique`. There are 2 methods that need to be implemented:
 
-`set_plugin_params`: Add arguments like in the example above, you can add as many as you need. When an argument is mandatory set the
-`required` argument to `True`. Validate if the required arguments are present in the `__init__` method like in the example above.
+`set_plugin_params`: Call the function in the base class to add the default arguments. Then add arguments like in the example above, you can add as many as you need. When an argument is mandatory set the `required` argument to `True`. Validate if the required arguments are present in the `__init__` method like in the example above.
 
 `get_data_from_source`: Use this function to get the data from the source. The function is defined as an Iterable, yield every techique/
 detection combination from the source.
 
 You can load the plugin by specifying the class name after the `-p` argument on the commandline.
 
-### Plugins that use Azure AD for authentication.
+## Datasources
+To create your own Detection plugins create a Python module in the `./plugins` folder and a class like the example below:
+```python
+bla
+```
+
+# Plugins that use Azure AD for authentication.
 Plugins that use an API that require an Azure AD access token need a corresponding "App Registration/Service Principal" in Azure AD.
 The App Registration needs API permissions to function. These permissions can be either "delegated" (user identity) or
 "application" (service principal identity). The following permissions need to be specified:
