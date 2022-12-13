@@ -70,10 +70,49 @@ TechniqueTaniumSignals:
   --password PASSWORD   Tanium API password
   --search_prefix SEARCH_PREFIX
                         Search prefix
+(venv3) martijn@ubuntu:~/PycharmProjects/dettectinator/dettectinator$ python dettectinator.py -p TechniqueTaniumSignals -h
+Plugin "TechniqueTaniumSignals" has been found.
+usage: dettectinator.py [-h] [-c CONFIG] -p PLUGIN -a APPLICABLE_TO [-d {enterprise,ics,mobile}] [-i INPUT_FILE] [-o OUTPUT_FILE] [-n NAME] [-s STIX_LOCATION] [-ch] [-cl]
+                        [-ri RE_INCLUDE] [-re RE_EXCLUDE] [-l LOCATION_PREFIX] --host HOST --user USER --password PASSWORD [--search_prefix SEARCH_PREFIX]
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -c CONFIG, --config CONFIG
+                        Configuration file location.
+  -d {enterprise,ics,mobile}, --domain {enterprise,ics,mobile}
+                        The ATT&CK domain (default = enterprise). This argument is ignored if a domain is specified in the YAML file.
+  -i INPUT_FILE, --input_file INPUT_FILE
+                        YAML filename for input.
+  -o OUTPUT_FILE, --output_file OUTPUT_FILE
+                        YAML filename for output.
+  -n NAME, --name NAME  Value for the name attribute in the YAML file.
+  -s STIX_LOCATION, --stix_location STIX_LOCATION
+                        Local STIX repository location.
+  -ch, --check_unused   Check unused detections.
+  -cl, --clean_unused   Clean unused detections.
+
+required arguments:
+  -p PLUGIN, --plugin PLUGIN
+                        Data import plugin name.
+  -a APPLICABLE_TO, --applicable_to APPLICABLE_TO
+                        Systems that the detections are applicable to (comma seperated list).
+
+TechniqueTaniumSignals:
+  -ri RE_INCLUDE, --re_include RE_INCLUDE
+                        Regex for detection names that should be included.
+  -re RE_EXCLUDE, --re_exclude RE_EXCLUDE
+                        Regex for detection names that should be excluded.
+  -l LOCATION_PREFIX, --location_prefix LOCATION_PREFIX
+                        Location of the detection, will be prepended to the detection name.
+  --host HOST           Tanium host
+  --user USER           Tanium API username
+  --password PASSWORD   Tanium API password
+  --search_prefix SEARCH_PREFIX
+                        Search prefix
 
 ```
 
-The command line tool has default arguments and arguments that are data import plugin specific. The default arguments are described below.
+The command line tool has default arguments and arguments that are data import plugin specific. The default arguments are described below, the arguments for the plugins are described here (TODO).
 
 #### Configuration file location: `-c`, `--config`
 You can optionally supply the location of a configuration file. All Dettectinator and data import plugin arguments can also be supplied in this configuration file. The config file is in JSON format, all arguments need to be defined in their 'long' format, for example:
@@ -111,16 +150,6 @@ You can optionally specify an output YAML file. If no file name is specified the
 #### Name attribute in YAML: `-n`, `--name`
 
 You can specify a value for the name attribute in the YAML file. If no value is specified, the existing value will be preserverd and for new files the value "new" will be used.
-
-#### Regex for detection names that should be included: `-ri`, `--re_include`
-
-You can optionally specify a regular expression for detections or products that need to be included in the results.
-Any detection name matching the regular expression will be included.
-
-#### Regex for detection names that should be excluded: `-re`, `--re_exclude`
-
-You can optionally specify a regular expression for detections or products that need to be excluded in the results.
-Any detection name matching the regular expression will be excluded.
 
 #### Local STIX repository location: `-s`, `--stix_location`
 
