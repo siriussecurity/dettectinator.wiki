@@ -54,8 +54,36 @@ You can load the plugin by specifying the class name after the `-p` argument on 
 ## Datasources
 To create your own Detection plugins create a Python module in the `./plugins` folder and a class like the example below:
 ```python
-bla
-```
+class DatasourceCustom(DatasourceBase):
+    """
+    Demo data import plugin
+    """
+
+    def __init__(self, parameters: dict) -> None:
+        super().__init__(parameters)
+        
+        if 'dummy' not in self._parameters:
+            raise Exception('ImportCustom: "dummy" parameter is required.')
+
+    @staticmethod
+    def set_plugin_params(parser: ArgumentParser) -> None:
+        """
+        Set command line arguments specific for the plugin
+        :param parser: Argument parser
+        """
+        parser.add_argument('--dummy', help='Dummy parameter', required=True)
+
+    def get_data_from_source(self) -> Iterable:
+        """
+        Gets the datasource/product data from the source.
+        :return: Iterable, yields datasource, product
+        """
+        datasources = {'Active Directory Object Access': 'Test', 
+                       'File Access': 'Another test'}
+
+        for datasource, product in datasources.items():
+            product = self._parameters["dummy"] + ": " + detection
+            yield datasource, product```
 
 # Plugins that use Azure AD for authentication.
 Plugins that use an API that require an Azure AD access token need a corresponding "App Registration/Service Principal" in Azure AD.
