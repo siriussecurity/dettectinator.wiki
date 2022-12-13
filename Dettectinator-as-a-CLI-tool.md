@@ -126,10 +126,6 @@ Any detection name matching the regular expression will be excluded.
 
 You can optionally specify a location for a local STIX repository containing the MITRE ATT&CK STIX objects. Dettectinator uses this repository to generate the YAML files. This repository can be cloned from here: https://github.com/mitre/cti. Set the argument to the location of the cloned repository to use it. If no location is specified, an attempt will be made to download the information via MITRE's TAXII server.
 
-#### Location of the detection: `-l`, `--location_prefix`
-
-You can optionally specify a semantic name of the location where the detections have been imported from. This will be pre-pended to the name of the detection.
-
 #### Check/Clean unused detections: `-ch`, `--check_unused`, `-cl`, `--clean_unused`
 
 When updating an existing YAML file you can choose to annotate or remove detections that are not present in the newly imported set of detections.
