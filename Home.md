@@ -13,16 +13,18 @@ Currently for detections, we have plugins for the following tools:
 - Microsoft Defender for Identity: Detection Rules (loaded from MS Github)
 - Tanium: Signals (API)
 - Elastic Security: Rules (API)
-- CSV: any csv with detections and ATT&CK technique ID's (file)
-- Excel: any Excel file with detections and ATT&CK technique ID's (file)
 - Suricata: rules (file)
 - Suricata: rules summarized (file)
 - Sigma: rules (folder with YAML files)
 - Splunk: config searches (?)
+- CSV: any csv with detections and ATT&CK technique ID's (file)
+- Excel: any Excel file with detections and ATT&CK technique ID's (file)
 
 For data sources, you can use the following plugins:
-- Defender for Endpoints (based on OSSEM)
-- Windows Sysmon (based on OSSEM and your Sysmon config file)
-- Sentinel Window Security Auditing (based on OSSEM and EventID's found in your logging)
+- Defender for Endpoints: tables available in Advanced Hunting (based on OSSEM)
+- Windows Sysmon: event logging based on Sysmon (based on OSSEM and your Sysmon config file)
+- Sentinel Window Security Auditing: event logging (based on OSSEM and EventID's found in your logging)
+- CSV: any csv with ATT&CK data sources and products (file)
+- Excel: any Excel file with ATT&CK data sources and products (file)
 
 It's easy to create your own Dettectinator plugins or edit the ones we've provided to cover additional scenario's. An instruction on how to create your own plugins can be found [here](https://github.com/siriussecurity/dettectinator/wiki/Using-plugins#create-your-own-plugins).
