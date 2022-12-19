@@ -84,7 +84,7 @@ class DatasourceCustom(DatasourceBase):
             yield datasource, product
 ```
 
-The custom data import plugin needs to derive from DatasourceBase and the name has to start with Datasource. There are 2 methods that need to be implemented:
+The custom data import plugin needs to derive from `DatasourceBase` and the name has to start with `Datasource`. There are two methods that need to be implemented:
 
 `set_plugin_params`: Call the function in the base class to add the default arguments. Then add arguments like in the example above, you can add as many as you need. When an argument is mandatory set the `required` argument to `True`. Validate if the required arguments are present in the `__init__` method like in the example above.
 
