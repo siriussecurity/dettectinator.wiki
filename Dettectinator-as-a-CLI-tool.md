@@ -1,6 +1,8 @@
-You can use the command line tool to generate DeTT&CT techniques administration YAML files based on detections including their ATT&CK mapping from your SIEM / EDR. We have multiple plugins available that get this information from an API, file or other source. We call that data import plugins.
+You can use the command line tool to generate one of the following DeTT&CT YAML files:
 
-These data import plugins adds detections in the location field of a detection object for a specific ATT&CK technique (taking the applicable_to value into account). A default detection score of "1" is used for new techniques. When a technique was already present in a given YAML file, the score will be preserved, and a score logbook entry will be added with a "TODO" to let you know to review the score.
+**A techniques administration YAML file** based on detections including their ATT&CK mapping from your SIEM / EDR. We have multiple plugins available that get this information from an API, file or other source. We call that data import plugins. These plugins adds detections in the location field of a detection object for a specific ATT&CK technique (taking the applicable_to value into account). A default detection score of "1" is used for new techniques. When a technique was already present in a given YAML file, the score will be preserved, and a score logbook entry will be added with a "TODO" to let you know to review the score.
+
+**A data source administration YAML file** based on data sources that are mapped to ATT&CK. We have multople plugins available that can import or map data sources. These plugins adds data sources and uses a default score of "1" for the data quality dimensions.
 
 To run the CLI tool you need to install the required libraries first:
 ```commandline
@@ -10,9 +12,11 @@ pip install -r requirements.txt
 The command line tool requires a data import plugin parameter to be specified. To get a list of available plugins run dettectinator.py without any argument:
 
 ```commandline
-python dettectinator.py 
+python dettectinator.py
 Please specify a valid data import plugin using the "-p" argument:
+ - DatasourceCsv
  - DatasourceDefenderEndpoints
+ - DatasourceExcel
  - DatasourceWindowsSecurityAuditing
  - DatasourceWindowsSysmon
  - TechniqueCsv
@@ -90,7 +94,7 @@ Any argument supplied on the command line will overrule the value supplied in th
 
 #### Data import plugin name (required): `-p`, `--plugin`
 
-Dettectinator can import data from several data sources by supplying a plugin name. To get a list of all available plugins, run dettectinator.py without any arguments.
+Dettectinator can import data from several sources by supplying a plugin name. To get a list of all available plugins, run dettectinator.py without any arguments.
 
 #### Systems that the detections or data sources are applicable to (required): `-a`, `--applicable_to`
 
