@@ -1,4 +1,4 @@
-Dettectinator comes with a rich set of plugins for common detection systems, but you can easily add new ones to accomodate your own flow.
+Dettectinator comes with a rich set of plugins for common detection systems and data source platforms, but you can easily add new ones to accomodate your own flow.
 Dettectinator scans the `./plugins` folder for modules containing data import plugins. The class name of the plugin has to be unique within Dettectinator.
 
 ## Detections
@@ -41,12 +41,11 @@ class TechniqueCustom(TechniqueBase):
             yield technique, detection
 ```
 
-The custom data import plugin needs to derive from `TechniqueBase` and the name has to start with `Technique`. There are 2 methods that need to be implemented:
+The custom data import plugin needs to derive from `TechniqueBase` and the name has to start with `Technique`. There are two methods that need to be implemented:
 
 `set_plugin_params`: Call the function in the base class to add the default arguments. Then add arguments like in the example above, you can add as many as you need. When an argument is mandatory set the `required` argument to `True`. Validate if the required arguments are present in the `__init__` method like in the example above.
 
-`get_data_from_source`: Use this function to get the data from the source. The function is defined as an Iterable, yield every techique/
-detection combination from the source.
+`get_data_from_source`: Use this function to get the data from the source. The function is defined as an Iterable, yield every techique/ detection combination from the source.
 
 You can load the plugin by specifying the class name after the `-p` argument on the commandline.
 
@@ -60,7 +59,7 @@ class DatasourceCustom(DatasourceBase):
 
     def __init__(self, parameters: dict) -> None:
         super().__init__(parameters)
-        
+
         if 'dummy' not in self._parameters:
             raise Exception('ImportCustom: "dummy" parameter is required.')
 
@@ -77,10 +76,18 @@ class DatasourceCustom(DatasourceBase):
         Gets the datasource/product data from the source.
         :return: Iterable, yields datasource, product
         """
-        datasources = {'Active Directory Object Access': 'Test', 
+        datasources = {'Active Directory Object Access': 'Test',
                        'File Access': 'Another test'}
 
         for datasource, product in datasources.items():
             product = self._parameters["dummy"] + ": " + detection
             yield datasource, product
 ```
+
+The custom data import plugin needs to derive from DatasourceBase and the name has to start with Datasource. There are 2 methods that need to be implemented:
+
+`set_plugin_params`: Call the function in the base class to add the default arguments. Then add arguments like in the example above, you can add as many as you need. When an argument is mandatory set the `required` argument to `True`. Validate if the required arguments are present in the `__init__` method like in the example above.
+
+`get_data_from_source`: Use this function to get the data from the source. The function is defined as an Iterable, yield every techique/ detection combination from the source.
+
+You can load the plugin by specifying the class name after the `-p` argument on the commandline.

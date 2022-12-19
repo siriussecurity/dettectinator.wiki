@@ -4,7 +4,7 @@ Dettectinator - The Python library to your DeTT&amp;CT YAML files.
 
 Dettectinator is built to be included in your SOC automation tooling. It can be included as a Python library (`pip install dettectinator`) or it can be used via the command line (`python dettectinator.py -h`).
 
-Dettectinator also provides plugins to read detections and data sources from your SIEM or EDR and create a DeTT&CT YAML for it, so that you can use it to visualize your ATT&CK data source and detection coverage in the ATT&CK  Navigator. 
+Dettectinator also provides plugins to read detections and data sources from your SIEM or EDR and create a DeTT&CT YAML for it, so that you can use it to visualize your ATT&CK data source and detection coverage in the ATT&CK  Navigator.
 
 Currently for detections, we have plugins for the following tools:
 - Microsoft Sentinel: Analytics Rules (API)
@@ -16,7 +16,7 @@ Currently for detections, we have plugins for the following tools:
 - Suricata: rules (file)
 - Suricata: rules summarized (file)
 - Sigma: rules (folder with YAML files)
-- Splunk: config searches (?)
+- Splunk: saved searches config (file)
 - CSV: any csv with detections and ATT&CK technique ID's (file)
 - Excel: any Excel file with detections and ATT&CK technique ID's (file)
 
