@@ -10,7 +10,7 @@ The App Registration needs API permissions to function. These permissions can be
 
 When using delegeted permissions enable "Allow public client flows" under Authentication for the App Registration.
 
-When the "secret" argument is used for the plugin on de command line, dettectinator will use the "application" permissions. If ommited the user will be asked
+When the "secret" argument is used for the plugin on de command line or provided in a [JSON config file](Dettectinator-as-a-CLI-tool#configuration-file-location--c---config), dettectinator will use the "application" permissions. If ommited the user will be asked
 to perform an interactive logon and the "delegated" permissions will be used.
 
 For some background on the API's see:
