@@ -38,7 +38,7 @@ Select a data import plugin and specify it using the `-p` argument. To see a lis
 python dettectinator.py -p TechniqueTaniumSignals -h
 Plugin "TechniqueTaniumSignals" has been found.
 usage: dettectinator.py [-h] [-c CONFIG] -p PLUGIN -a APPLICABLE_TO [-d {enterprise,ics,mobile}] [-i INPUT_FILE] [-o OUTPUT_FILE] [-n NAME] [-s STIX_LOCATION] [-ch] [-cl]
-                        [-ri RE_INCLUDE] [-re RE_EXCLUDE] [-l LOCATION_PREFIX] --host HOST --user USER --password PASSWORD [--search_prefix SEARCH_PREFIX]
+                        [-ri RE_INCLUDE] [-re RE_EXCLUDE] [-l LOCATION_PREFIX] [-clp] --host HOST --user USER --password PASSWORD [--search_prefix SEARCH_PREFIX]
 
 optional arguments:
   -h, --help            show this help message and exit
@@ -69,12 +69,13 @@ TechniqueTaniumSignals:
                         Regex for detection names that should be excluded.
   -l LOCATION_PREFIX, --location_prefix LOCATION_PREFIX
                         Location of the detection, will be prepended to the detection name.
+  -clp, --clean_unused_location_prefix
+                        Clean unused detections based on location_prefix.
   --host HOST           Tanium host
   --user USER           Tanium API username
   --password PASSWORD   Tanium API password
   --search_prefix SEARCH_PREFIX
                         Search prefix
-
 ```
 
 The command line tool has default arguments and arguments that are data import plugin specific. The default arguments are described below, the arguments for the plugins are described here (TODO).
