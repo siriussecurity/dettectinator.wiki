@@ -1,8 +1,8 @@
 Dettectinator comes with a rich set of plugins for common detection systems and data source platforms, but you can easily add new ones to accomodate your own flow.
 Dettectinator scans the `./plugins` folder for modules containing data import plugins. The class name of the plugin has to be unique within Dettectinator.
 
-## Detections
-To create your own Detection plugins create a Python module in the `./plugins` folder and a class like the example below:
+## Techniques
+To create your own Technique plugins create a Python module in the `./plugins` folder and a class like the example below:
 ```python
 from plugins.technique_import import TechniqueBase
 from argparse import ArgumentParser
@@ -50,7 +50,7 @@ The custom data import plugin needs to derive from `TechniqueBase` and the name 
 You can load the plugin by specifying the class name after the `-p` argument on the commandline.
 
 ## Datasources
-To create your own Detection plugins create a Python module in the `./plugins` folder and a class like the example below:
+To create your own Datasource plugins create a Python module in the `./plugins` folder and a class like the example below:
 ```python
 class DatasourceCustom(DatasourceBase):
     """
