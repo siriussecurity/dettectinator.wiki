@@ -32,13 +32,13 @@ class TechniqueCustom(TechniqueBase):
     def get_data_from_source(self) -> Iterable:
         """
         Gets the use-case/technique data from the source.
-        :return: Iterable, yields technique, detection
+        :return: Iterable, yields technique, detection, applicable_to
         """
         detections = {'T1055': 'Test', 'T1236': 'Another test'}
 
         for technique, detection in detections.items():
             detection = self._parameters["dummy"] + ": " + detection
-            yield technique, detection
+            yield technique, detection, None
 ```
 
 The custom data import plugin needs to derive from `TechniqueBase` and the name has to start with `Technique`. There are two methods that need to be implemented:
@@ -74,14 +74,14 @@ class DatasourceCustom(DatasourceBase):
     def get_data_from_source(self) -> Iterable:
         """
         Gets the datasource/product data from the source.
-        :return: Iterable, yields datasource, product
+        :return: Iterable, yields datasource, product, applicable_to
         """
         datasources = {'Active Directory Object Access': 'Test',
                        'File Access': 'Another test'}
 
         for datasource, product in datasources.items():
             product = self._parameters["dummy"] + ": " + detection
-            yield datasource, product
+            yield datasource, product, None
 ```
 
 The custom data import plugin needs to derive from `DatasourceBase` and the name has to start with `Datasource`. There are two methods that need to be implemented:
