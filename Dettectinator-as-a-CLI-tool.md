@@ -123,4 +123,4 @@ You can optionally specify a location for a local STIX repository containing the
 
 #### Check/Clean unused detections: `-ch`, `--check_unused`, `-cl`, `--clean_unused`
 
-When updating an existing YAML file you can choose to annotate or remove detections that are not present in the newly imported set of detections.
+When updating an existing YAML file you can choose to annotate or remove detections that are not present in the newly imported set of detections. The `-ch/--check_unused` option will only report the unused detections. The `-cl/--clean_unused` option will also remove the detections from the YAML file. Please note that when using `-cl/--clean_unused` you also need to include `-ch/--check_unused`.
