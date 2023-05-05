@@ -1,7 +1,10 @@
-Install the Python library with `pip install dettectinator` and include one of the classes underneath to your python code. With these classes you are able to programmatically edit DeTT&CT YAML files. It supports creating data source administration and techniques administration YAML files and it also support the mutation of existing files. Mutations are annotated in the comment fields (for detections in the score logbook).
+Install the Python library with `pip install dettectinator` and include one of the classes underneath to your python code. With these classes you are able to programmatically edit DeTT&CT YAML files. It supports creating data source, techniques and groups administration YAML files.
+
+For data sources and techniques it also support the mutation of existing files. For these files mutations are annotated in the comment fields (for detections in the score logbook).
 
 - DettectDataSourcesAdministration
 - DettectTechniquesAdministration
+- DettectGroupsAdministration
 
 `from dettectinator import DettectDataSourcesAdministration`
 
@@ -88,3 +91,24 @@ dettect_ds.set_name('My Organization')
 
 # Save the YAML file. Leave filename empty to overwrite the loaded YAML file.
 dettect.save_yaml_file('techniques_updated.yaml')
+```
+**DettectGroupsAdministration**
+
+```python
+# Testing groups YAML:
+dettect = DettectGroupsAdministration(local_stix_path=local_stix_path)
+
+groups = {}
+groups['APT1'] = {'campaign': 'P0wn them all', 'techniques': ['T1566.002', 'T1059.001', 'T1053.005'],
+                  'software': ['S0002']}
+groups['APT2'] = {'campaign': 'Sneaky H4x0rs', 'techniques': ['T1055', 'T1561', 'T9999'],
+                  'software': ['S0012']}
+
+warnings, results = dettect.add_groups(groups)
+
+output = warnings + results
+if len(output) > 0:
+    print('\nPlease review the following items:')
+    print(' - ' + '\n - '.join(output))
+dettect.save_yaml_file('groups.yaml')
+```
