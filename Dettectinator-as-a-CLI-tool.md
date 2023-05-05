@@ -41,13 +41,15 @@ Select a data import plugin and specify it using the `-p` argument. To see a lis
 ```
 python dettectinator.py -p TechniqueTaniumSignals -h
 Plugin "TechniqueTaniumSignals" has been found.
-usage: dettectinator.py [-h] [-c CONFIG] -p PLUGIN -a APPLICABLE_TO [-d {enterprise,ics,mobile}] [-i INPUT_FILE] [-o OUTPUT_FILE] [-n NAME] [-s STIX_LOCATION] [-ch] [-cl]
-                        [-ri RE_INCLUDE] [-re RE_EXCLUDE] [-l LOCATION_PREFIX] [-clp] --host HOST --user USER --password PASSWORD [--search_prefix SEARCH_PREFIX]
+usage: dettectinator.py [-h] [-c CONFIG] -p PLUGIN [-a APPLICABLE_TO] [-d {enterprise,ics,mobile}] [-i INPUT_FILE] [-o OUTPUT_FILE] [-n NAME] [-s STIX_LOCATION] [-lf LOG_FILE] [-lp] [-ch] [-cl] [-ri RE_INCLUDE] [-re RE_EXCLUDE]
+                        [-l LOCATION_PREFIX] [-clp] --host HOST --user USER --password PASSWORD [--search_prefix SEARCH_PREFIX]
 
-optional arguments:
+options:
   -h, --help            show this help message and exit
   -c CONFIG, --config CONFIG
                         Configuration file location.
+  -a APPLICABLE_TO, --applicable_to APPLICABLE_TO
+                        Systems that the detections are applicable to (comma seperated list).
   -d {enterprise,ics,mobile}, --domain {enterprise,ics,mobile}
                         The ATT&CK domain (default = enterprise). This argument is ignored if a domain is specified in the YAML file.
   -i INPUT_FILE, --input_file INPUT_FILE
@@ -57,14 +59,16 @@ optional arguments:
   -n NAME, --name NAME  Value for the name attribute in the YAML file.
   -s STIX_LOCATION, --stix_location STIX_LOCATION
                         Local STIX repository location.
+  -lf LOG_FILE, --log_file LOG_FILE
+                        Log to write results and warnings to.
+  -lp, --log_parameters
+                        Add the configuration parameters to the log.
   -ch, --check_unused   Check unused detections.
   -cl, --clean_unused   Clean unused detections.
 
 required arguments:
   -p PLUGIN, --plugin PLUGIN
                         Data import plugin name.
-  -a APPLICABLE_TO, --applicable_to APPLICABLE_TO
-                        Systems that the detections are applicable to (comma seperated list).
 
 TechniqueTaniumSignals:
   -ri RE_INCLUDE, --re_include RE_INCLUDE
@@ -124,6 +128,14 @@ You can specify a value for the name attribute in the YAML file. If no value is 
 #### Local STIX repository location: `-s`, `--stix_location`
 
 You can optionally specify a location for a local STIX repository containing the MITRE ATT&CK STIX objects. Dettectinator uses this repository to generate the YAML files. This repository can be cloned from here: https://github.com/mitre/cti. Set the argument to the location of the cloned repository to use it. If no location is specified, an attempt will be made to download the information via MITRE's TAXII server.
+
+#### Location of log file: `-lf`, `--log_file`
+
+You can optionally supply a location for a log file to write the results and warnings to. If omitted no log file will be used. If the file already exists the new results will be appended to it.
+
+#### Log paramters: `-lp`, `--log_parameters`
+
+Add the option if you want the configurations parameters of the plugin added to the log file.
 
 #### Check/Clean unused detections: `-ch`, `--check_unused`, `-cl`, `--clean_unused`
 
