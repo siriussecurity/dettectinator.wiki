@@ -96,7 +96,7 @@ dettect.save_yaml_file('techniques_updated.yaml')
 
 ```python
 # Testing groups YAML:
-dettect = DettectGroupsAdministration(local_stix_path=local_stix_path)
+dettect = DettectGroupsAdministration()
 
 groups = {}
 groups['APT1'] = {'campaign': 'P0wn them all', 'techniques': ['T1566.002', 'T1059.001', 'T1053.005'],
