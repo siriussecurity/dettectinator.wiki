@@ -1,14 +1,13 @@
 Install the Python library with `pip install dettectinator` and include one of the classes underneath to your python code. With these classes you are able to programmatically edit DeTT&CT YAML files. It supports creating data source, techniques and groups administration YAML files.
 
-For data sources and techniques it also support the mutation of existing files. For these files mutations are annotated in the comment fields (for detections in the score logbook).
+For data sources and techniques it also support the mutation of existing files. For these files mutations are annotated in the comment fields (for detections in the score logbook). You can instantiate these classes with a reference to your YAML file or leave it blank to create a new YAML file.
 
 - DettectDataSourcesAdministration
 - DettectTechniquesAdministration
 - DettectGroupsAdministration
 
+For example:
 `from dettectinator import DettectDataSourcesAdministration`
-
-You can instantiate the classes with a reference to your YAML file or leave it blank to create a new YAML file.
 
 You can optionally specify the `local_stix_path` parameter that refers to a location of a local STIX repository containing the MITRE ATT&CK STIX objects. Dettectinator uses this repository to generate the YAML files. This repository can be cloned from here: https://github.com/mitre/cti. If you don't specify a `local_stix_path` parameter, an attempt will be made to download the information via MITRE's TAXII server.
 
