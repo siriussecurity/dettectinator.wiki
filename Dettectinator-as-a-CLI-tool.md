@@ -4,6 +4,8 @@ You can use the command line tool to generate one of the following DeTT&CT YAML 
 
 <u>**A data source administration YAML file**</u> based on data sources that are mapped to ATT&CK. We have multople plugins available that can import or map data sources. These plugins adds data sources and uses a default score of "1" for the data quality dimensions.
 
+<u>**A groups administration YAML file**</u> based on attack groups that are mapped to ATT&CK. In general you have to create your own tailored plugin to ingest your CTI reports. Two example plugins have been supplied for reading from Excel and PDF files to get you started.
+
 To run the CLI tool you need to install the required libraries first:
 ```commandline
 pip install -r requirements.txt
@@ -14,6 +16,8 @@ The command line tool requires a data import plugin parameter to be specified. T
 ```commandline
 python dettectinator.py
 Please specify a valid data import plugin using the "-p" argument:
+ - GroupExcel
+ - GroupPdf
  - DatasourceCsv
  - DatasourceDefenderEndpoints
  - DatasourceExcel
@@ -97,7 +101,7 @@ Any argument supplied on the command line will overrule the value supplied in th
 
 Dettectinator can import data from several sources by supplying a plugin name. To get a list of all available plugins, run dettectinator.py without any arguments.
 
-#### Systems that the detections or data sources are applicable to (required): `-a`, `--applicable_to`
+#### Systems that the detections or data sources are applicable to: `-a`, `--applicable_to`
 
 You can specify a comma separated list of types of systems that the imported detections are applicable to. For instance "Windows servers, Linux servers, Windows desktops" etc.
 
