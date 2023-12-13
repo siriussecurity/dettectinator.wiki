@@ -87,7 +87,7 @@ rules['Detection G'] = {'applicable_to': ['all'],                       'locatio
 warnings, results = dettect.update_detections(rules, check_unused_detections=True, clean_unused_detections=True, location_prefix_unused_detections='', check_unused_applicable_to=False, clean_unused_applicable_to=False)
 
 # Optionally set a name to be used in the YAML file:
-dettect_ds.set_name('My Organization')
+dettect.set_name('My Organization')
 
 # Save the YAML file. Leave filename empty to overwrite the loaded YAML file.
 dettect.save_yaml_file('techniques_updated.yaml')
