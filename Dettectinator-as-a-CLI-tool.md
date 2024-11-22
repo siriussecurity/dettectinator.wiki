@@ -127,7 +127,7 @@ You can specify a value for the name attribute in the YAML file. If no value is 
 
 #### Local STIX repository location: `-s`, `--stix_location`
 
-You can optionally specify a location for a local STIX repository containing the MITRE ATT&CK STIX objects. Dettectinator uses this repository to generate the YAML files. This repository can be cloned from here: https://github.com/mitre/cti. Set the argument to the location of the cloned repository to use it. If no location is specified, an attempt will be made to download the information via MITRE's TAXII server.
+You can optionally specify a location for a local STIX repository containing the MITRE ATT&CK STIX objects. Dettectinator uses this repository to generate the YAML files. This repository can be cloned from here: https://github.com/mitre-attack/attack-stix-data. Set the argument to the location of the cloned repository to use it. If no location is specified, an attempt will be made to download the information via MITRE's TAXII server.
 
 #### Location of log file: `-lf`, `--log_file`
 

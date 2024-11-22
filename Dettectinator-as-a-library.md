@@ -10,7 +10,7 @@ Import these classes to use them in your custom application, for example:
 
 `from dettectinator import DettectDataSourcesAdministration`
 
-You can optionally specify the `local_stix_path` parameter that refers to a location of a local STIX repository containing the MITRE ATT&CK STIX objects. Dettectinator uses this repository to generate the YAML files. This repository can be cloned from here: https://github.com/mitre/cti. If you don't specify a `local_stix_path` parameter, an attempt will be made to download the information via MITRE's TAXII server.
+You can optionally specify the `local_stix_path` parameter that refers to a location of a local STIX 2.1 repository containing the MITRE ATT&CK STIX objects. Dettectinator uses this repository to generate the YAML files. This repository can be cloned from here: https://github.com/mitre-attack/attack-stix-data. If you don't specify a `local_stix_path` parameter, an attempt will be made to download the information via MITRE's TAXII server.
 
 **DettectDataSourcesAdministration**
 
